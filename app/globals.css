@@ -1,26 +1,270 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #000000;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Custom Follow Cursor */
+.custom-cursor {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.2s ease, width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+  background: transparent;
+  transform: translate(-50%, -50%);
+}
+
+.custom-cursor.hover {
+  width: 60px;
+  height: 60px;
+  border-color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Text Selection */
+::selection {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* Smooth Fade In */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+
+/* Highlighted Text Effect */
+.highlight {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #ffffff;
+  transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.highlight:hover::after {
+  width: 100%;
+}
+
+/* Minimal Card Design */
+.minimal-card {
+  background: #000000;
+  border: 1px solid #1a1a1a;
+  transition: all 0.3s ease;
+}
+
+.minimal-card:hover {
+  border-color: #333333;
+  transform: translateY(-1px);
+}
+
+/* Code Container - For positioning copy button */
+.code-container {
+  position: relative;
+}
+
+/* Copy Button - FORCED to TOP RIGHT */
+.copy-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  z-index: 100 !important;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.8);
+  color: #ffffff;
+  border: 1px solid #333333;
+  backdrop-filter: blur(4px);
+}
+
+.copy-button:hover {
+  background: rgba(0, 0, 0, 0.95);
+  border-color: #ffffff;
+}
+
+.copy-button.copied {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+/* Code Block Minimal Style */
+pre {
+  background: #0a0a0a !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 1.5rem !important;
+  margin: 0 !important;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  cursor: text;
+  position: relative;
+}
+
+code {
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace !important;
+}
+
+/* Smooth Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666666;
+}
+
+/* Code block scrollbar */
+pre::-webkit-scrollbar {
+  height: 6px;
+}
+
+pre::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+pre::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 3px;
+}
+
+/* Minimal Button */
+.minimal-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.minimal-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.minimal-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Tag Hover Effect */
+.tag {
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: default;
+  color: #888888;
+}
+
+.tag:hover {
+  color: #ffffff;
+}
+
+/* Smooth Transitions */
+* {
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Cursor styles for different elements */
+button, a {
+  cursor: pointer;
+}
+
+input, textarea {
+  cursor: text;
+}
+
+/* Loading Skeleton */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #000000 25%, #1a1a1a 50%, #000000 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+/* Radial Gradient */
+.bg-gradient-radial {
+  background: radial-gradient(circle at center, var(--tw-gradient-stops));
+}
+
+/* Grid Pattern Override */
+.grid-pattern {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* Ensure background layers are visible */
+.animated-bg-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Ensure content is above background */
+main {
+  position: relative;
+  z-index: 1;
 }

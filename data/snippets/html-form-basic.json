@@ -1,0 +1,11 @@
+{
+  "id": "html-form-basic",
+  "title": "Basic HTML Form",
+  "description": "Complete HTML form with common inputs",
+  "language": "html",
+  "category": "HTML Forms",
+  "tags": ["html", "forms", "input"],
+  "code": "<form action=\"/submit\" method=\"POST\">\n  <label for=\"name\">Name:</label>\n  <input type=\"text\" id=\"name\" name=\"name\" required>\n\n  <label for=\"email\">Email:</label>\n  <input type=\"email\" id=\"email\" name=\"email\" required>\n\n  <label for=\"message\">Message:</label>\n  <textarea id=\"message\" name=\"message\" rows=\"4\"></textarea>\n\n  <button type=\"submit\">Submit</button>\n</form>",
+  "dateAdded": "2025-10-20",
+  "views": 0
+}

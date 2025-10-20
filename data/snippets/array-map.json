@@ -1,0 +1,11 @@
+{
+  "id": "array-map",
+  "title": "Array Map Method",
+  "description": "Transform array elements using map()",
+  "language": "javascript",
+  "category": "Array Methods",
+  "tags": ["arrays", "map", "iteration"],
+  "code": "const numbers = [1, 2, 3, 4, 5];\nconst doubled = numbers.map(num => num * 2);\nconsole.log(doubled); // [2, 4, 6, 8, 10]",
+  "dateAdded": "2025-10-19",
+  "views": 0
+}

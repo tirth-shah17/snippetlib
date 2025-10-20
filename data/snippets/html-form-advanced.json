@@ -1,0 +1,11 @@
+{
+  "id": "html-form-advanced",
+  "title": "Advanced Form Inputs",
+  "description": "Various HTML5 input types",
+  "language": "html",
+  "category": "HTML Forms",
+  "tags": ["html", "forms", "input"],
+  "code": "<form>\n  <input type=\"text\" placeholder=\"Text\">\n  <input type=\"email\" placeholder=\"Email\">\n  <input type=\"password\" placeholder=\"Password\">\n  <input type=\"number\" min=\"0\" max=\"100\">\n  <input type=\"date\">\n  <input type=\"time\">\n  <input type=\"color\">\n  <input type=\"file\" accept=\"image/*\">\n  \n  <select>\n    <option>Option 1</option>\n    <option>Option 2</option>\n  </select>\n  \n  <input type=\"checkbox\" id=\"check\">\n  <label for=\"check\">Checkbox</label>\n  \n  <input type=\"radio\" name=\"radio\" id=\"r1\">\n  <label for=\"r1\">Radio 1</label>\n</form>",
+  "dateAdded": "2025-10-20",
+  "views": 0
+}

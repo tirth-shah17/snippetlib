@@ -1,0 +1,11 @@
+{
+  "id": "fetch-api",
+  "title": "Fetch API GET Request",
+  "description": "Make HTTP GET request with async/await",
+  "language": "javascript",
+  "category": "API Patterns",
+  "tags": ["fetch", "api", "async"],
+  "code": "async function fetchData(url) {\n  try {\n    const response = await fetch(url);\n    const data = await response.json();\n    return data;\n  } catch (error) {\n    console.error('Error:', error);\n  }\n}",
+  "dateAdded": "2025-10-19",
+  "views": 0
+}

@@ -1,0 +1,11 @@
+{
+  "id": "flexbox-center",
+  "title": "Center with Flexbox",
+  "description": "Perfect centering using flexbox",
+  "language": "css",
+  "category": "CSS Layout",
+  "tags": ["flexbox", "centering", "layout"],
+  "code": ".container {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  min-height: 100vh;\n}",
+  "dateAdded": "2025-10-19",
+  "views": 0
+}

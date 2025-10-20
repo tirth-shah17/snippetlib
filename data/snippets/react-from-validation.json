@@ -1,0 +1,11 @@
+{
+  "id": "react-form-validation",
+  "title": "Form with Validation",
+  "description": "Form validation with error messages",
+  "language": "javascript",
+  "category": "React Forms",
+  "tags": ["react", "forms", "validation"],
+  "code": "import { useState } from 'react';\n\nfunction SignupForm() {\n  const [email, setEmail] = useState('');\n  const [error, setError] = useState('');\n\n  const validateEmail = (email) => {\n    const regex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n    return regex.test(email);\n  };\n\n  const handleSubmit = (e) => {\n    e.preventDefault();\n    if (!validateEmail(email)) {\n      setError('Invalid email address');\n      return;\n    }\n    setError('');\n    // Submit form\n  };\n\n  return (\n    <form onSubmit={handleSubmit}>\n      <input\n        type=\"email\"\n        value={email}\n        onChange={(e) => setEmail(e.target.value)}\n      />\n      {error && <span>{error}</span>}\n      <button type=\"submit\">Submit</button>\n    </form>\n  );\n}",
+  "dateAdded": "2025-10-20",
+  "views": 0
+}

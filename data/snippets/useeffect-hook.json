@@ -1,0 +1,11 @@
+{
+  "id": "useeffect-hook",
+  "title": "useEffect Hook",
+  "description": "Side effects with useEffect and cleanup",
+  "language": "javascript",
+  "category": "React Hooks",
+  "tags": ["react", "hooks", "useeffect"],
+  "code": "import { useEffect, useState } from 'react';\n\nfunction Timer() {\n  const [seconds, setSeconds] = useState(0);\n\n  useEffect(() => {\n    const interval = setInterval(() => {\n      setSeconds(s => s + 1);\n    }, 1000);\n\n    return () => clearInterval(interval);\n  }, []);\n\n  return <div>{seconds}s</div>;\n}",
+  "dateAdded": "2025-10-20",
+  "views": 0
+}
